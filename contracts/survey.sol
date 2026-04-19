@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
-
+//
 struct Question {
     string question;
     string[] options;
-}
+} //structure는 사이즈가 고정되어있다. type이 아무리 복합적이어도 고정이다.
 
 struct Answer {
     address respondent;
@@ -12,14 +12,20 @@ struct Answer {
 }
 
 contract Survey {
-    string public title;
-    string public description;
-    uint256 public targetNumber;
-    uint256 public rewardAmount;
-
-    Question[] public questions;
-    Answer[] public answers;
-
+    //Key-Value storage
+    //key range
+    //0x000000000000000000000000000000000000000000000000000:0
+    //0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF : 2^256 -1
+    string public title; //0번슬롯 
+    string public description; //1번슬롯 32바이트보다 긴 문자열
+    uint256 public targetNumber; //2번슬롯 2-3번은 primitive type 그 슬롯에다가 그 값을 저장하는 타입
+    uint256 public rewardAmount; //3번슬롯 1ether가 나온다.
+    Question[] public questions; //4번슬롯 하지만 여기서는 array이기때문에 4번슬롯에 array의 사이즈만 들어간다.
+    Answer[] public answers; // 5번슬롯
+    //Question firstQuestion; 이런식으로 선언하면 슬롯을 두개 차지한다.
+    mapping (address => uint) testMap;
+    //primitive : (u)int(8~256), bool ,address
+    // memory , storage , calldata
     constructor(
         string memory _title,
         string memory _description,
@@ -34,7 +40,7 @@ contract Survey {
 
         // 1인당 지급할 보상금 계산
         rewardAmount = msg.value / _targetNumber;
-
+        testMap[0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266] = 1000;
         // memory -> storage 복사 (중첩 동적배열 안전하게 수동 복사)
         for (uint256 i = 0; i < _questions.length; i++) {
             questions.push();
