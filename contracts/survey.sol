@@ -84,6 +84,10 @@ contract Survey {
         return questions;
     }
 
+    function getAnswers() external view returns (Answer[] memory) {
+        return answers;
+    }
+
     function getAnswersCount() external view returns (uint256) {
         return answers.length;
     }
